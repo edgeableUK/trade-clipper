@@ -1,0 +1,65 @@
+{
+  "name": "trade-recorder",
+  "productName": "Trade Recorder",
+  "version": "0.1.0",
+  "description": "Auto-records your screen when trading activity (PnL) is detected in a monitored region. Builds a PnL journal via OCR.",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "tesseract.js": "^5.1.1"
+  },
+  "build": {
+    "appId": "app.traderecorder",
+    "productName": "Trade Recorder",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "scripts/**",
+      "src/**",
+      "node_modules/tesseract.js/dist/tesseract.min.js",
+      "node_modules/tesseract.js/dist/worker.min.js",
+      "node_modules/tesseract.js-core/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/tesseract.js/dist/worker.min.js",
+      "node_modules/tesseract.js-core/**"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.finance"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Office"
+    }
+  }
+}
